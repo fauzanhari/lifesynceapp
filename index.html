@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f8fc" />
+    <meta
+      name="description"
+      content="LifeSync - Smart Cardiac Monitoring and Early Warning System" />
+    <title>LifeSync | Smart Cardiac Care</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/font/lucide.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-frame">
+      <!-- AUTH VIEW -->
+      <main id="authView" class="auth-view">
+        <div class="auth-card">
+          <div class="auth-brand">
+            <div class="brand-mark"><img src="logo.jpg" alt="" /></div>
+            <div>
+              <div class="brand-name">LifeSync</div>
+              <div class="brand-caption">SMART CARDIAC CARE</div>
+            </div>
+          </div>
+
+          <div class="auth-visual">
+            <div class="glow glow-a"></div>
+            <div class="glow glow-b"></div>
+            <div class="patch-device">
+              <i class="icon icon-heart-pulse"></i><span>MYO-GUARD</span>
+            </div>
+            <div class="visual-line"></div>
+            <div class="visual-caption">
+              <span class="live-dot"></span> Connected health ecosystem
+            </div>
+          </div>
+
+          <div class="auth-heading">
+            <p class="eyebrow">YOUR HEART, IN SYNC</p>
+            <h1>Detect Heart Risk<br /><span>Before It Happens.</span></h1>
+            <p>
+              Kenali kondisi jantung lebih awal melalui pemantauan cerdas dan
+              personal.
+            </p>
+          </div>
+
+          <form id="loginForm" class="auth-form">
+            <label class="field-label" for="emailInput">Email Address</label>
+            <div class="input-wrap">
+              <i class="icon icon-mail"></i>
+              <input
+                id="emailInput"
+                type="email"
+                value="alex@lifesync.id"
+                required
+                placeholder="nama@email.com"
+                autocomplete="email" />
+            </div>
+
+            <label class="field-label" for="passwordInput">Password</label>
+            <div class="input-wrap">
+              <i class="icon icon-lock-keyhole"></i>
+              <input
+                id="passwordInput"
+                type="password"
+                value="lifesync123"
+                required
+                minlength="6"
+                autocomplete="current-password" />
+              <button
+                type="button"
+                class="input-action"
+                id="togglePassword"
+                aria-label="Tampilkan password">
+                <i class="icon icon-eye"></i>
+              </button>
+            </div>
+
+            <div class="form-meta">
+              <label class="check-label"
+                ><input type="checkbox" checked /> Remember me</label
+              >
+              <button type="button" class="text-button" data-action="forgot">
+                Forgot password?
+              </button>
+            </div>
+
+            <button class="btn btn-primary btn-full" type="submit">
+              Sign In <i class="icon icon-arrow-right"></i>
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Belum memiliki akun?
+            <button class="text-button" data-action="register">Sign Up</button>
+          </p>
+          <p class="legal-note">
+            Dengan melanjutkan, Anda menyetujui Terms of Service dan Privacy
+            Policy.
+          </p>
+        </div>
+      </main>
+
+      <!-- APP VIEW -->
+      <div id="appView" class="app-view hidden">
+        <header class="app-header">
+          <div class="header-container">
+            <a class="brand-mini" href="#" data-nav="home">
+              <span class="brand-mark small"
+                ><img src="logo.jpg" alt=""
+              /></span>
+              <span class="brand-text"
+                >LifeSync<small>SMART CARDIAC CARE</small></span
+              >
+            </a>
+
+            <nav class="desktop-nav" aria-label="Main navigation">
+              <button class="desktop-nav-item active" data-nav="home">
+                Overview
+              </button>
+              <button class="desktop-nav-item" data-nav="analytics">
+                Analytics
+              </button>
+              <button class="desktop-nav-item" data-nav="ecg">Live ECG</button>
+              <button class="desktop-nav-item" data-nav="sos">Emergency</button>
+              <button class="desktop-nav-item" data-nav="profile">
+                Profile
+              </button>
+            </nav>
+
+            <div class="header-actions">
+              <button
+                class="icon-button notification-button"
+                data-nav="notifications"
+                aria-label="Notifikasi">
+                <i class="icon icon-bell"></i>
+                <span class="notification-dot"></span>
+              </button>
+              <button
+                class="header-avatar"
+                data-nav="profile"
+                aria-label="Open profile">
+                A
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main class="app-main">
+          <!-- HOME PAGE -->
+          <section class="page active" id="page-home" data-page="home">
+            <div class="greeting-row">
+              <div>
+                <p class="eyebrow" id="todayLabel">SUNDAY, 15 NOVEMBER 2026</p>
+                <h1>
+                  Good Morning, <span id="greetingName">Alex</span>
+                  <span class="wave">☀</span>
+                </h1>
+                <p class="subtle">
+                  Berikut ringkasan kondisi jantung Anda hari ini.
+                </p>
+              </div>
+              <button class="avatar" data-nav="profile" aria-label="Profil">
+                A
+              </button>
+            </div>
+
+            <article class="hero-status">
+              <div class="hero-top">
+                <div>
+                  <p class="hero-kicker">CURRENT HEART STATUS</p>
+                  <h2 id="heroStatus">Normal</h2>
+                  <p id="heroStatusText">No irregular rhythm detected</p>
+                </div>
+                <div class="heart-orbit">
+                  <i class="icon icon-heart-pulse"></i>
+                </div>
+              </div>
+              <div class="hero-bottom">
+                <span class="status-chip normal" id="statusChip"
+                  ><span></span> Stable condition</span
+                >
+                <span class="updated-label"
+                  ><i class="icon icon-refresh-cw"></i> Updated just now</span
+                >
+              </div>
+            </article>
+
+            <section class="home-block home-overview">
+              <div class="section-heading">
+                <h2>Health Overview</h2>
+                <button class="text-button" data-nav="analytics">
+                  See analytics <i class="icon icon-chevron-right"></i>
+                </button>
+              </div>
+              <div class="metrics-grid">
+                <article class="metric-card">
+                  <div class="metric-icon blue">
+                    <i class="icon icon-heart-pulse"></i>
+                  </div>
+                  <p>Heart Rate</p>
+                  <div class="metric-value">
+                    <span id="heartRateValue">72</span><small>bpm</small>
+                  </div>
+                  <span class="metric-foot positive"
+                    ><i class="icon icon-trending-down"></i> 2% today</span
+                  >
+                </article>
+                <article class="metric-card">
+                  <div class="metric-icon violet">
+                    <i class="icon icon-activity"></i>
+                  </div>
+                  <p>Heart Rate Variability</p>
+                  <div class="metric-value">
+                    <span id="hrvValue">54</span><small>ms</small>
+                  </div>
+                  <span class="metric-foot positive"
+                    ><i class="icon icon-trending-up"></i> 4% today</span
+                  >
+                </article>
+                <article class="metric-card wide">
+                  <div class="metric-icon amber">
+                    <i class="icon icon-waveform"></i>
+                  </div>
+                  <div class="metric-wide-body">
+                    <p>QT Interval</p>
+                    <div class="metric-value">
+                      <span id="qtValue">390</span><small>ms</small>
+                    </div>
+                  </div>
+                  <span class="metric-foot positive">Within range*</span>
+                </article>
+              </div>
+            </section>
+
+            <section class="home-block home-ecg">
+              <div class="section-heading">
+                <h2>Live ECG Feed</h2>
+                <button class="text-button" data-nav="ecg">
+                  View detail <i class="icon icon-chevron-right"></i>
+                </button>
+              </div>
+              <article class="surface-card ecg-preview-card">
+                <div class="card-title-row">
+                  <div>
+                    <h3>Real-time heart signal</h3>
+                    <p>Myo-Guard Smart Patch</p>
+                  </div>
+                  <span class="live-badge"><span></span> LIVE</span>
+                </div>
+                <div class="ecg-canvas">
+                  <canvas
+                    id="homeEcg"
+                    aria-label="Simulasi gelombang EKG"></canvas>
+                </div>
+                <div class="ecg-foot">
+                  <span
+                    ><i class="icon icon-bluetooth"></i> Myo-Guard
+                    connected</span
+                  >
+                  <span>Signal quality <b>98%</b></span>
+                </div>
+              </article>
+            </section>
+
+            <section class="home-block home-quick">
+              <div class="section-heading"><h2>Quick Access</h2></div>
+              <div class="quick-grid">
+                <button class="quick-item" data-nav="analytics">
+                  <span class="quick-icon"
+                    ><i class="icon icon-chart-no-axes-combined"></i></span
+                  ><b>Analytics</b>
+                </button>
+                <button class="quick-item" data-nav="ecg">
+                  <span class="quick-icon"
+                    ><i class="icon icon-activity"></i></span
+                  ><b>Live ECG</b>
+                </button>
+                <button class="quick-item" data-nav="sos">
+                  <span class="quick-icon sos-icon"
+                    ><i class="icon icon-life-buoy"></i></span
+                  ><b>Emergency</b>
+                </button>
+                <button class="quick-item" data-nav="profile">
+                  <span class="quick-icon"
+                    ><i class="icon icon-user-round"></i></span
+                  ><b>Profile</b>
+                </button>
+              </div>
+            </section>
+
+            <div class="device-strip">
+              <span class="device-symbol"><i class="icon icon-watch"></i></span>
+              <div class="device-strip-copy">
+                <b>Myo-Guard Smart Patch</b>
+                <small id="deviceStatusText">Connected · Battery 86%</small>
+              </div>
+              <span class="connection-dot"></span>
+              <button
+                class="more-button"
+                data-nav="device"
+                aria-label="Lihat detail perangkat">
+                <i class="icon icon-chevron-right"></i>
+              </button>
+            </div>
+            <p class="disclaimer">
+              *Data dan grafik pada prototipe ini merupakan simulasi, bukan
+              hasil pemeriksaan medis.
+            </p>
+          </section>
+
+          <!-- ANALYTICS PAGE -->
+          <section class="page" id="page-analytics" data-page="analytics">
+            <div class="page-heading">
+              <p class="eyebrow">HEALTH OVERVIEW</p>
+              <h1>Heart Analytics</h1>
+              <p class="subtle">
+                Detailed analysis of your cardiac health trends.
+              </p>
+            </div>
+            <div class="analytics-layout">
+              <div class="analytics-main-col">
+                <article class="surface-card chart-card">
+                  <div class="card-title-row">
+                    <div>
+                      <h3>Resting Heart Rate</h3>
+                      <p>Average heart rate</p>
+                    </div>
+                    <span class="trend-pill"
+                      ><i class="icon icon-trending-down"></i> 2.4%</span
+                    >
+                  </div>
+                  <div class="range-tabs" id="rangeTabs">
+                    <button class="selected" data-range="day">Day</button>
+                    <button data-range="week">Week</button>
+                    <button data-range="month">Month</button>
+                    <button data-range="year">Year</button>
+                  </div>
+                  <div class="chart-summary">
+                    <strong id="chartAverage">72 <small>bpm</small></strong>
+                    <span>Average this period</span>
+                  </div>
+                  <div class="line-chart-wrap">
+                    <canvas
+                      id="analyticsChart"
+                      aria-label="Grafik heart rate"></canvas>
+                  </div>
+                  <div class="chart-axis">
+                    <span id="axisStart">00:00</span>
+                    <span id="axisMid">12:00</span>
+                    <span id="axisEnd">23:59</span>
+                  </div>
+                </article>
+                <article class="surface-card summary-card">
+                  <div class="card-title-row">
+                    <h3>Weekly Summary</h3>
+                    <span class="eyebrow">THIS WEEK</span>
+                  </div>
+                  <div class="summary-stats">
+                    <div><strong>98%</strong><span>Data quality</span></div>
+                    <div><strong>7.2h</strong><span>Avg. sleep</span></div>
+                    <div><strong>0</strong><span>Critical alerts</span></div>
+                  </div>
+                </article>
+              </div>
+              <div class="analytics-side-col">
+                <div class="two-metrics">
+                  <article class="metric-card">
+                    <div class="metric-icon violet">
+                      <i class="icon icon-activity"></i>
+                    </div>
+                    <p>Heart Rate Variability</p>
+                    <div class="metric-value">54<small>ms</small></div>
+                    <span class="metric-foot positive">↑ 4% this week</span>
+                  </article>
+                  <article class="metric-card">
+                    <div class="metric-icon amber">
+                      <i class="icon icon-waveform"></i>
+                    </div>
+                    <p>QT Interval</p>
+                    <div class="metric-value">390<small>ms</small></div>
+                    <span class="metric-foot positive">Within range*</span>
+                  </article>
+                </div>
+                <article class="surface-card history-card">
+                  <div class="card-title-row">
+                    <h3>Recent Measurements</h3>
+                    <button class="text-button" data-action="all-readings">
+                      See all
+                    </button>
+                  </div>
+                  <div id="readingList"></div>
+                </article>
+              </div>
+            </div>
+            <p class="disclaimer">
+              Grafik dan angka adalah data ilustrasi untuk demonstrasi
+              antarmuka.
+            </p>
+          </section>
+
+          <!-- LIVE ECG PAGE -->
+          <section class="page" id="page-ecg" data-page="ecg">
+            <div class="page-heading">
+              <p class="eyebrow">CONTINUOUS MONITORING</p>
+              <h1>Live ECG Feed</h1>
+              <p class="subtle">
+                Pantau visualisasi sinyal jantung dari perangkat Anda.
+              </p>
+            </div>
+            <div class="ecg-layout">
+              <div class="ecg-main-col">
+                <article class="surface-card ecg-live-card">
+                  <div class="card-title-row">
+                    <div>
+                      <h3>Electrocardiogram</h3>
+                      <p>Lead I · Illustrative signal</p>
+                    </div>
+                    <span class="live-badge"><span></span> LIVE</span>
+                  </div>
+                  <div class="ecg-large">
+                    <canvas
+                      id="liveEcg"
+                      aria-label="Simulasi sinyal EKG langsung"></canvas>
+                  </div>
+                  <div class="ecg-live-stats">
+                    <div>
+                      <span>Heart Rate</span>
+                      <strong
+                        ><span id="liveHeartRate">74</span
+                        ><small> bpm</small></strong
+                      >
+                    </div>
+                    <div>
+                      <span>Signal Quality</span>
+                      <strong>98<small>%</small></strong>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="ecg-side-col">
+                <div class="section-heading"><h2>Device Information</h2></div>
+                <article class="surface-card device-info">
+                  <div class="device-info-icon">
+                    <i class="icon icon-watch"></i>
+                  </div>
+                  <div class="device-info-copy">
+                    <b>Myo-Guard Smart Patch</b>
+                    <span
+                      ><i class="connection-dot"></i> Connected ·
+                      MG-2026-001</span
+                    >
+                  </div>
+                  <button class="text-button" data-nav="device">Manage</button>
+                </article>
+                <button
+                  class="btn btn-secondary btn-full"
+                  data-action="refresh-device">
+                  <i class="icon icon-refresh-cw"></i> Refresh Device
+                </button>
+                <article class="surface-card history-card">
+                  <div class="card-title-row">
+                    <h3>Recent Readings</h3>
+                    <span class="eyebrow">TODAY</span>
+                  </div>
+                  <div id="ecgReadingList"></div>
+                </article>
+              </div>
+            </div>
+            <p class="disclaimer">
+              Sinyal EKG yang ditampilkan adalah ilustrasi. Bukan rekaman
+              fisiologis aktual atau alat diagnosis.
+            </p>
+          </section>
+
+          <!-- EMERGENCY SOS PAGE -->
+          <section class="page" id="page-sos" data-page="sos">
+            <div class="page-heading">
+              <p class="eyebrow">EMERGENCY SUPPORT</p>
+              <h1>Emergency SOS</h1>
+              <p class="subtle">
+                Akses bantuan dan kelola kontak darurat Anda.
+              </p>
+            </div>
+            <div class="sos-layout">
+              <div class="sos-col">
+                <article class="emergency-card">
+                  <div class="emergency-emblem">
+                    <i class="icon icon-life-buoy"></i>
+                  </div>
+                  <p class="eyebrow">EMERGENCY ASSISTANCE</p>
+                  <h2>Need immediate help?</h2>
+                  <p>
+                    Tekan tombol di bawah untuk memulai simulasi permintaan
+                    bantuan.
+                  </p>
+                  <button class="btn btn-danger btn-full" id="sendSos">
+                    <i class="icon icon-radio-tower"></i> Send SOS Alert
+                  </button>
+                  <span class="auto-sos-status"
+                    ><span class="status-dot muted"></span> AUTO-SOS STATUS:
+                    INACTIVE</span
+                  >
+                </article>
+                <div class="sos-section">
+                  <div class="section-heading">
+                    <h2>Emergency Contacts</h2>
+                    <button class="text-button" data-action="add-contact">
+                      <i class="icon icon-plus"></i> Add
+                    </button>
+                  </div>
+                  <article
+                    class="surface-card contacts-card"
+                    id="contactsList"></article>
+                </div>
+              </div>
+              <div class="sos-col">
+                <div class="sos-section">
+                  <div class="section-heading">
+                    <h2>Emergency Location</h2>
+                    <button class="text-button" data-action="get-location">
+                      <i class="icon icon-crosshair"></i> Locate me
+                    </button>
+                  </div>
+                  <article class="map-card">
+                    <div class="map-art">
+                      <div class="map-block block-one"></div>
+                      <div class="map-block block-two"></div>
+                      <div class="map-block block-three"></div>
+                      <div class="map-road road-one"></div>
+                      <div class="map-road road-two"></div>
+                      <div class="map-road road-three"></div>
+                      <div class="map-pin">
+                        <i class="icon icon-map-pin"></i>
+                      </div>
+                      <span class="map-caption" id="locationText"
+                        >Location preview · Demo map</span
+                      >
+                    </div>
+                    <p class="map-note">
+                      <i class="icon icon-info"></i> Lokasi hanya diakses
+                      setelah Anda memberikan izin.
+                    </p>
+                  </article>
+                </div>
+                <div class="sos-section">
+                  <div class="section-heading">
+                    <h2>Nearby Hospitals</h2>
+                    <button class="text-button" data-action="find-hospitals">
+                      View map
+                    </button>
+                  </div>
+                  <article class="surface-card hospital-card">
+                    <span class="hospital-icon"
+                      ><i class="icon icon-hospital"></i
+                    ></span>
+                    <div class="hospital-copy">
+                      <b>Nearby health facilities</b>
+                      <p>
+                        Aktifkan lokasi untuk mencari fasilitas kesehatan di
+                        sekitar Anda.
+                      </p>
+                    </div>
+                    <button
+                      class="round-arrow"
+                      data-action="find-hospitals"
+                      aria-label="Find hospitals">
+                      <i class="icon icon-chevron-right"></i>
+                    </button>
+                  </article>
+                </div>
+              </div>
+            </div>
+            <p class="disclaimer">
+              Prototipe tidak mengirim pesan SOS sungguhan dan bukan pengganti
+              layanan darurat. Hubungi layanan darurat setempat jika membutuhkan
+              pertolongan segera.
+            </p>
+          </section>
+
+          <!-- PROFILE PAGE -->
+          <section class="page" id="page-profile" data-page="profile">
+            <div class="page-heading">
+              <p class="eyebrow">ACCOUNT</p>
+              <h1>My Profile</h1>
+              <p class="subtle">Kelola informasi dan preferensi akun Anda.</p>
+            </div>
+            <article class="surface-card profile-card">
+              <div class="profile-avatar">AJ</div>
+              <div class="profile-main">
+                <h2 id="profileName">Alex Johnson</h2>
+                <p>LifeSync Member · ID LS-2048</p>
+                <span class="status-chip normal"
+                  ><span></span> Myo-Guard paired</span
+                >
+              </div>
+              <button
+                class="round-arrow"
+                data-action="edit-profile"
+                aria-label="Edit Profile">
+                <i class="icon icon-pencil"></i>
+              </button>
+            </article>
+            <div class="profile-layout">
+              <div class="profile-col">
+                <article class="surface-card profile-section">
+                  <div class="card-title-row">
+                    <h3>Personal Information</h3>
+                    <button class="text-button" data-action="edit-profile">
+                      Edit
+                    </button>
+                  </div>
+                  <div class="info-row">
+                    <span>Full name</span><b id="infoName">Alex Johnson</b>
+                  </div>
+                  <div class="info-row">
+                    <span>Date of birth</span><b>12 August 1998</b>
+                  </div>
+                  <div class="info-row"><span>Blood type</span><b>O+</b></div>
+                  <div class="info-row"><span>Weight</span><b>70 kg</b></div>
+                  <div class="info-row"><span>Height</span><b>172 cm</b></div>
+                </article>
+                <article class="surface-card profile-section">
+                  <div class="card-title-row">
+                    <h3>Medical History</h3>
+                    <button class="text-button" data-action="medical-history">
+                      View all
+                    </button>
+                  </div>
+                  <div class="info-row">
+                    <span>Health condition</span><b>Hypertension (reported)</b>
+                  </div>
+                  <div class="info-row">
+                    <span>Allergies</span><b>Not specified</b>
+                  </div>
+                  <div class="info-row">
+                    <span>Last check-up</span><b>12 Oct 2026</b>
+                  </div>
+                </article>
+              </div>
+              <div class="profile-col">
+                <article class="surface-card settings-list">
+                  <button data-nav="device">
+                    <i class="icon icon-watch"></i><span>Device Settings</span
+                    ><i class="icon icon-chevron-right"></i>
+                  </button>
+                  <button data-action="notification-settings">
+                    <i class="icon icon-bell"></i
+                    ><span>Notification Settings</span
+                    ><i class="icon icon-chevron-right"></i>
+                  </button>
+                  <button data-action="privacy">
+                    <i class="icon icon-shield-check"></i
+                    ><span>Privacy & Security</span
+                    ><i class="icon icon-chevron-right"></i>
+                  </button>
+                  <button data-action="help">
+                    <i class="icon icon-circle-help"></i
+                    ><span>Help & Support</span
+                    ><i class="icon icon-chevron-right"></i>
+                  </button>
+                </article>
+                <button
+                  class="btn btn-secondary btn-full signout-button"
+                  data-action="logout">
+                  <i class="icon icon-log-out"></i> Sign Out
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- DEVICE PAGE -->
+          <section class="page" id="page-device" data-page="device">
+            <div class="page-heading back-heading">
+              <button
+                class="back-button"
+                data-nav="home"
+                aria-label="Back to overview">
+                <i class="icon icon-arrow-left"></i>
+              </button>
+              <div class="heading-copy">
+                <p class="eyebrow">CONNECTED HARDWARE</p>
+                <h1>My Device</h1>
+              </div>
+            </div>
+            <div class="device-layout">
+              <article class="device-hero">
+                <div class="device-render">
+                  <div class="device-render-inner">
+                    <i class="icon icon-heart-pulse"></i>
+                  </div>
+                </div>
+                <p class="eyebrow">SMART CARDIAC PATCH</p>
+                <h2>Myo-Guard</h2>
+                <span class="status-chip normal"><span></span> Connected</span>
+              </article>
+              <div class="device-panel">
+                <article class="surface-card device-details">
+                  <div class="info-row">
+                    <span>Device ID</span><b>MG-2026-001</b>
+                  </div>
+                  <div class="info-row">
+                    <span>Connection</span
+                    ><b class="text-green">Bluetooth · Connected</b>
+                  </div>
+                  <div class="info-row">
+                    <span>Battery level</span><b>86%</b>
+                  </div>
+                  <div class="battery-track">
+                    <span style="width: 86%"></span>
+                  </div>
+                  <div class="info-row">
+                    <span>Last synchronized</span><b>Just now</b>
+                  </div>
+                  <div class="info-row">
+                    <span>Firmware</span><b>v1.0.0 (Demo)</b>
+                  </div>
+                </article>
+                <div class="device-actions">
+                  <button
+                    class="btn btn-secondary btn-full"
+                    data-action="refresh-device">
+                    <i class="icon icon-refresh-cw"></i> Synchronize Device
+                  </button>
+                  <button
+                    class="btn btn-outline-danger btn-full"
+                    data-action="unpair-device">
+                    Unpair Device
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="disclaimer">
+              Koneksi perangkat pada versi ini disimulasikan. Belum ada
+              komunikasi Bluetooth dengan hardware.
+            </p>
+          </section>
+
+          <!-- NOTIFICATIONS PAGE -->
+          <section
+            class="page"
+            id="page-notifications"
+            data-page="notifications">
+            <div class="page-heading back-heading">
+              <button
+                class="back-button"
+                data-nav="home"
+                aria-label="Back to overview">
+                <i class="icon icon-arrow-left"></i>
+              </button>
+              <div class="heading-copy">
+                <p class="eyebrow">YOUR UPDATES</p>
+                <h1>Notifications</h1>
+              </div>
+              <button
+                class="text-button heading-action"
+                data-action="mark-read">
+                Mark all read
+              </button>
+            </div>
+            <div id="notificationList" class="notification-list"></div>
+          </section>
+        </main>
+
+        <!-- MOBILE BOTTOM NAVIGATION -->
+        <nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation">
+          <button class="nav-item active" data-nav="home">
+            <i class="icon icon-house"></i><span>Home</span>
+          </button>
+          <button class="nav-item" data-nav="analytics">
+            <i class="icon icon-chart-no-axes-combined"></i
+            ><span>Analytics</span>
+          </button>
+          <button class="nav-item" data-nav="ecg">
+            <i class="icon icon-activity"></i><span>Live ECG</span>
+          </button>
+          <button class="nav-item sos-nav" data-nav="sos">
+            <i class="icon icon-life-buoy"></i><span>SOS</span>
+          </button>
+          <button class="nav-item" data-nav="profile">
+            <i class="icon icon-user-round"></i><span>Profile</span>
+          </button>
+        </nav>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+      <div
+        class="modal-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle">
+        <div class="modal-handle"></div>
+        <div class="modal-header">
+          <h2 id="modalTitle">Detail</h2>
+          <button class="icon-button" id="closeModal" aria-label="Close dialog">
+            <i class="icon icon-x"></i>
+          </button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
